@@ -27,8 +27,6 @@ var callFileRename = rpc.declare({ object: 'luci.fakeflow', method: 'file_rename
 
 var UCI_CFG = 'fakeflow';
 
-/* 当前激活页签（合并后的 7 页签名），跨 renderContents 保留，避免保存后跳页签 */
-
 /* 已上传载荷文件（按协议），load() 时填充，供模板下拉使用 */
 var PAYLOAD_FILES = { tcp: [], udp: [] };
 
