@@ -1,6 +1,6 @@
 # fake-flow 配置契约 v2（UCI ↔ rpcd ↔ LuCI）
 
-> 本文件是前后端唯一接口契约。页面按 `fakeflow-requirements.md` 与本契约的字段实现（排版用原生 LuCI，不自造样式）；
+> 本文件是前后端唯一接口契约。页面按本契约的字段实现（排版用原生 LuCI，不自造样式）；
 > 任何一侧偏离本契约都算 bug。变更本文件必须同时改三处实现（daemon / rpcd / view）与测试。
 
 ## 1. 存储：UCI `/etc/config/fakeflow`
