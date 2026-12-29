@@ -127,6 +127,7 @@ ucode 插件 `luci-app-fakeflow/root/usr/share/rpcd/ucode/luci.fakeflow` 提供�
 - 前端改动跑 `node --check`；C / eBPF 本机可编，**加载与 TC 注入只能在目标设备上验**。
 - 改动涉及布局（接口增删、`enabled`、`mode`、`tcp_entries`/`udp_entries`）时 daemon 无法热 reload：
   init 的 `reload_service` 在 `check` 通过但 reload 失败时会自动 `stop; start`，配置非法则保留旧实例并报错。
+- `enabled=0` 的模板/豁免条目在运行时被跳过（不参与轮换与匹配），但字段仍要通过 `fakeflow check` 的必填与取值校验：手工改 UCI 时别把禁用条目的 `type`/`value` 清空。
 - 页面用英文源串 + PO（`po/templates/fakeflow.pot` 为 msgid 源，`po/zh_Hans/fakeflow.po` 为译文）；新增文案要同步两条。
 - 默认 UCI 在 `fakeflow/files/fakeflow.config`（`conffiles`），init 在 `fakeflow/files/fakeflow.init`（装到 `/etc/init.d/fakeflow`）。
 
