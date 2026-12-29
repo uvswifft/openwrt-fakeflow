@@ -1,5 +1,6 @@
-# FakeFlow translation template.
-# Generated from po/zh_Hans/fakeflow.po; source strings are English.
+# FakeFlow translation template (msgid 源，唯一基准).
+# 英文源串来自 htdocs/luci-static/resources/**/*.js 与 root/usr/share/rpcd/ucode/luci.fakeflow 的 _()/serverMsg 调用；
+# po/<lang>/fakeflow.po 按本模板提供译文。
 #
 msgid ""
 msgstr ""

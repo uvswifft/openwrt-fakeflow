@@ -1,0 +1,10 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+#
+# luci-app-fakeflow 的 uci-defaults 钩子：首次安装（或升级）后的幂等兜底。
+# 默认 UCI 配置由守护进程包 conffiles 提供（/etc/config/fakeflow），这里只保证
+# 自定义载荷目录存在且权限收紧——页面「上传文件」与 daemon 都依赖它。
+mkdir -p /etc/fakeflow/payloads
+chmod 0700 /etc/fakeflow/payloads
+
+exit 0

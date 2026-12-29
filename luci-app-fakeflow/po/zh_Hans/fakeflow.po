@@ -1,7 +1,8 @@
 # Chinese (Simplified) translation for luci-app-fakeflow.
-# 源串为英文（view/fakeflow.js 与 fakeflow/config.js 用 _() 包裹），本文件提供中文译文。
+# 模板：po/templates/fakeflow.pot（msgid 源）；本文件只提供中文译文，msgid 顺序与模板一致。
 msgid ""
 msgstr ""
+"Project-Id-Version: luci-app-fakeflow\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: zh_Hans\n"
 "Plural-Forms: nplurals=1; plural=0;\n"

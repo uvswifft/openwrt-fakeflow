@@ -11,7 +11,8 @@ LuCI 前端 + rpcd 后端，用于配置和控制 FakeFlow（TCP/UDP 伪装载�
 | `root/usr/share/rpcd/ucode/luci.fakeflow` | rpcd ucode 插件，ubus 对象 `luci.fakeflow`（get/status/logs/files/upload/file_delete/file_rename） |
 | `root/usr/share/rpcd/acl.d/luci-app-fakeflow.json` | ACL（read/write ubus + uci） |
 | `root/usr/share/luci/menu.d/luci-app-fakeflow.json` | 菜单：服务 → FakeFlow |
-| `po/zh_Hans/fakeflow.po` | 中文翻译（源串为英文） |
+| `root/etc/uci-defaults/80_fakeflow` | 首装兜底：建 `/etc/fakeflow/payloads` 并 chmod 0700（幂等） |
+| `po/zh_Hans/fakeflow.po` | 中文翻译（以 `po/templates/fakeflow.pot` 为 msgid 源） |
 | `po/templates/fakeflow.pot` | 翻译模板 |
 
 ## 构建
