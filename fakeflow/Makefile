@@ -16,7 +16,7 @@ PKG_RELEASE:=1
 # LICENSE 文件是 GPL-2.0 全文，源码 SPDX 头也都是 GPL-2.0-only。
 PKG_LICENSE:=GPL-2.0-only
 PKG_LICENSE_FILES:=LICENSE
-PKG_MAINTAINER:=FakeFlow maintainers <fakeflow-fbd777@users.noreply.github.com>
+PKG_MAINTAINER:=uvswifft <uvswifft@users.noreply.github.com>
 
 PKG_BUILD_DIR:=$(BUILD_DIR)/$(PKG_NAME)-$(PKG_VERSION)
 PKG_BUILD_PARALLEL:=1
