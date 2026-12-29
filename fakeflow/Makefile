@@ -30,7 +30,7 @@ define Package/fakeflow
   SECTION:=net
   CATEGORY:=Network
   TITLE:=TCP/UDP fake payload injector (TC/eBPF)
-  URL:=https://github.com/fakeflow-fbd777/openwrt-fakeflow
+  URL:=https://github.com/uvswifft/openwrt-fakeflow
   # 显式依赖：链接/运行/内核三块都写死，不靠隐式继承。
   #   libbpf/libelf/zlib  —— 直接 -lbpf -lelf -lz 链接
   #   tc-full/ip-full      —— 运行时 tc/ip 挂载 clsact、建 dummy/tun

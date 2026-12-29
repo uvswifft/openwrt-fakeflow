@@ -17,7 +17,7 @@ PKG_LICENSE:=GPL-2.0-only
 PKG_LICENSE_FILES:=LICENSE
 # luci.mk 的 Package 元数据读 LUCI_MAINTAINER/LUCI_URL（不读 PKG_MAINTAINER）。
 LUCI_MAINTAINER:=FakeFlow maintainers <fakeflow-fbd777@users.noreply.github.com>
-LUCI_URL:=https://github.com/fakeflow-fbd777/openwrt-fakeflow
+LUCI_URL:=https://github.com/uvswifft/openwrt-fakeflow
 
 LUCI_TITLE:=LuCI support for FakeFlow
 LUCI_DESCRIPTION:=Configure and control FakeFlow (TC/eBPF TCP/UDP fake payload injector).
