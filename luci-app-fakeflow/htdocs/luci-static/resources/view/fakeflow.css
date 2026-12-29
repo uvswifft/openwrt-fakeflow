@@ -1,0 +1,45 @@
+/* FakeFlow LuCI view 样式（语义 class + 主题变量；不注入页面作用域 <style>） */
+.fakeflow-details {
+	margin-bottom: 10px;
+}
+
+.fakeflow-state {
+	font-weight: bold;
+}
+
+.fakeflow-state-ok {
+	color: var(--success-color, #2e7d32);
+}
+
+.fakeflow-state-error {
+	color: var(--error-color, #c62828);
+}
+
+.fakeflow-num {
+	text-align: right;
+}
+
+.fakeflow-nowrap {
+	white-space: nowrap;
+}
+
+.fakeflow-upload-row {
+	margin-bottom: 10px;
+}
+
+.fakeflow-upload-controls {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+.fakeflow-log {
+	margin: 0;
+	white-space: pre-wrap;
+	word-break: break-all;
+	max-height: 320px;
+	overflow: auto;
+	font-family: monospace;
+	font-size: 90%;
+}

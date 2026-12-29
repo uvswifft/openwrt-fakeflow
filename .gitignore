@@ -1,0 +1,5 @@
+# 忽略项
+*.log
+*.tmp
+*.bak
+.DS_Store

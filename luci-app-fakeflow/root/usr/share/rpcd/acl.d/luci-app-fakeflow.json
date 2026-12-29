@@ -1,0 +1,34 @@
+{
+  "luci-app-fakeflow": {
+    "description": "Configure and control FakeFlow",
+    "read": {
+      "ubus": {
+        "luci.fakeflow": [
+          "get",
+          "status",
+          "logs",
+          "files"
+        ]
+      },
+      "uci": {
+        "fakeflow": [
+          "read"
+        ]
+      }
+    },
+    "write": {
+      "ubus": {
+        "luci.fakeflow": [
+          "upload",
+          "file_delete",
+          "file_rename"
+        ]
+      },
+      "uci": {
+        "fakeflow": [
+          "write"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,651 @@
+# FakeFlow translation template.
+# Generated from po/zh_Hans/fakeflow.po; source strings are English.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: luci-app-fakeflow\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Running"
+msgstr ""
+
+msgid "Stopped"
+msgstr ""
+
+msgid "fake packets submitted"
+msgstr ""
+
+msgid "TCP handshakes injectable"
+msgstr ""
+
+msgid "UDP initial packets"
+msgstr ""
+
+msgid "fake build failures"
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "Unable to read built-in exemptions."
+msgstr ""
+
+msgid "Layer"
+msgstr ""
+
+msgid "Condition"
+msgstr ""
+
+msgid "Description"
+msgstr ""
+
+msgid "(empty)"
+msgstr ""
+
+msgid "Please choose a file first."
+msgstr ""
+
+msgid "Payload must be at most 1200 bytes."
+msgstr ""
+
+msgid "Uploaded."
+msgstr ""
+
+msgid "Upload failed."
+msgstr ""
+
+msgid "Upload"
+msgstr ""
+
+msgid "Payload files"
+msgstr ""
+
+msgid "Upload file"
+msgstr ""
+
+msgid "Loading…"
+msgstr ""
+
+msgid "Logs"
+msgstr ""
+
+msgid "Last 60 lines"
+msgstr ""
+
+msgid "Done."
+msgstr ""
+
+msgid "Request failed."
+msgstr ""
+
+msgid "FakeFlow"
+msgstr ""
+
+msgid "Service"
+msgstr ""
+
+msgid "Enable service"
+msgstr ""
+
+msgid "When off, the injection process is not running; forwarding is unaffected."
+msgstr ""
+
+msgid "Run mode"
+msgstr ""
+
+msgid "IPv4+IPv6"
+msgstr ""
+
+msgid "IPv4 only"
+msgstr ""
+
+msgid "IPv6 only"
+msgstr ""
+
+msgid "With a single-family mode the other family is not processed at all."
+msgstr ""
+
+msgid "Listening interfaces"
+msgstr ""
+
+msgid "Interface"
+msgstr ""
+
+msgid "Mode"
+msgstr ""
+
+msgid "Ethernet"
+msgstr ""
+
+msgid "Physical PPPoE"
+msgstr ""
+
+msgid "L3 / logical PPP interface"
+msgstr ""
+
+msgid "Note"
+msgstr ""
+
+msgid "TCP"
+msgstr ""
+
+msgid "Enable TCP"
+msgstr ""
+
+msgid "When off, no fake packets are injected into TCP handshakes; UDP is unaffected."
+msgstr ""
+
+msgid "Trigger direction"
+msgstr ""
+
+msgid "Active and passive"
+msgstr ""
+
+msgid "Active only"
+msgstr ""
+
+msgid "Passive only"
+msgstr ""
+
+msgid "Judged by the direction of the initial SYN: active = originated locally, passive = from peer (inbound)."
+msgstr ""
+
+msgid "TCP Fast Open"
+msgstr ""
+
+msgid "Replace kind 34 with NOP"
+msgstr ""
+
+msgid "Keep TFO"
+msgstr ""
+
+msgid "By default the kind 34 (TFO cookie) option of the first SYN is replaced with equal-length NOPs."
+msgstr ""
+
+msgid "Max batches per handshake"
+msgstr ""
+
+msgid "Range 1-32; retransmitted handshake batches are at least 200 ms apart."
+msgstr ""
+
+msgid "TCP payload templates"
+msgstr ""
+
+msgid "TCP payload template"
+msgstr ""
+
+msgid "Enabled"
+msgstr ""
+
+msgid "Type"
+msgstr ""
+
+msgid "Custom file"
+msgstr ""
+
+msgid "UDP"
+msgstr ""
+
+msgid "Enable UDP"
+msgstr ""
+
+msgid "When off, no fake packets are injected into UDP initial packets; TCP is unaffected."
+msgstr ""
+
+msgid "Egress only"
+msgstr ""
+
+msgid "Both directions"
+msgstr ""
+
+msgid "In bidirectional mode, inbound packets only trigger fake packets after an outbound packet has been seen for the flow."
+msgstr ""
+
+msgid "Initial packets"
+msgstr ""
+
+msgid "Shared counter in both directions. Fragmented UDP: only the first fragment counts."
+msgstr ""
+
+msgid "Idle reset time (s)"
+msgstr ""
+
+msgid "After the flow is idle longer than this, it gets a fresh initial-injection window."
+msgstr ""
+
+msgid "UDP payload templates"
+msgstr ""
+
+msgid "UDP payload template"
+msgstr ""
+
+msgid "Exemptions"
+msgstr ""
+
+msgid "Enable custom rules"
+msgstr ""
+
+msgid "Master switch for all custom rules; each rule keeps its own state; built-in exemptions are unaffected."
+msgstr ""
+
+msgid "Exemption rule"
+msgstr ""
+
+msgid "L4"
+msgstr ""
+
+msgid "Family"
+msgstr ""
+
+msgid "Direction"
+msgstr ""
+
+msgid "ingress"
+msgstr ""
+
+msgid "egress"
+msgstr ""
+
+msgid "both"
+msgstr ""
+
+msgid "Source IP"
+msgstr ""
+
+msgid "Destination IP"
+msgstr ""
+
+msgid "Source port"
+msgstr ""
+
+msgid "Destination port"
+msgstr ""
+
+msgid "Injection parameters"
+msgstr ""
+
+msgid "Fake TTL"
+msgstr ""
+
+msgid "How many hops the fake packet may travel; smaller is safer, too large may reach the peer."
+msgstr ""
+
+msgid "Copies per batch"
+msgstr ""
+
+msgid "How many fake packets are sent in a row; too many wastes bandwidth."
+msgstr ""
+
+msgid "Estimate peer hop distance"
+msgstr ""
+
+msgid "Automatically estimate peer distance and skip injection when too close."
+msgstr ""
+
+msgid "Dynamic hop percent (%)"
+msgstr ""
+
+msgid "TTL is raised with distance automatically; 0 means use the fixed value above."
+msgstr ""
+
+msgid "Packets per second limit"
+msgstr ""
+
+msgid "Maximum fake packets per second to avoid saturating bandwidth."
+msgstr ""
+
+msgid "Burst allowance"
+msgstr ""
+
+msgid "Instant burst limit; must not be less than copies per batch."
+msgstr ""
+
+msgid "Allow private peers"
+msgstr ""
+
+msgid "When on, private-network destinations are injected too; usually unnecessary."
+msgstr ""
+
+msgid "Runtime parameters"
+msgstr ""
+
+msgid "TCP flow table size"
+msgstr ""
+
+msgid "Remembers which TCP flows were already injected; about 0.2 KB each."
+msgstr ""
+
+msgid "UDP flow table size"
+msgstr ""
+
+msgid "Same as above, for UDP flows."
+msgstr ""
+
+msgid "Lease time (s)"
+msgstr ""
+
+msgid "After the process dies unexpectedly, injection stops automatically beyond this time."
+msgstr ""
+
+msgid "No logs."
+msgstr ""
+
+msgid "Unable to read logs."
+msgstr ""
+
+msgid "File"
+msgstr ""
+
+msgid "Size"
+msgstr ""
+
+msgid "Referenced by templates"
+msgstr ""
+
+msgid "Actions"
+msgstr ""
+
+msgid "Rename"
+msgstr ""
+
+msgid "Rename to"
+msgstr ""
+
+msgid "Delete"
+msgstr ""
+
+msgid "Delete %s?"
+msgstr ""
+
+msgid "Still referenced by templates"
+msgstr ""
+
+msgid "Injection"
+msgstr ""
+
+msgid "Built-in exemptions"
+msgstr ""
+
+msgid "Built-in exemptions (read-only)"
+msgstr ""
+
+msgid "Protocol"
+msgstr ""
+
+msgid "File list"
+msgstr ""
+
+msgid "Custom payload file, 1-1200 bytes, stored in /etc/fakeflow/payloads/<proto>/. Uploading the same filename overwrites it; files still referenced by a template cannot be deleted."
+msgstr ""
+
+msgid "Content"
+msgstr ""
+
+msgid "If unsure, keep the defaults, they are the recommended values."
+msgstr ""
+
+msgid "Note: Fake TTL and Estimate peer distance do not conflict. Effective TTL = max(manual TTL, estimated hops x dynamic percent); when it reaches or exceeds the estimated hops, the injection is skipped this time."
+msgstr ""
+
+msgid "Unable to read payload files."
+msgstr ""
+
+msgid "any"
+msgstr ""
+
+msgid "Invalid CIDR"
+msgstr ""
+
+msgid "Invalid IPv6 address"
+msgstr ""
+
+msgid "IPv6 prefix length must be 0–128"
+msgstr ""
+
+msgid "Each IPv4 octet must be 0–255"
+msgstr ""
+
+msgid "IPv4 prefix length must be 0–32"
+msgstr ""
+
+msgid "This rule is IPv4-only; an IPv6 address is not allowed"
+msgstr ""
+
+msgid "This rule is IPv6-only; an IPv4 address is not allowed"
+msgstr ""
+
+msgid "Port must be like 53 or 1000-2000"
+msgstr ""
+
+msgid "Port must be within 1–65535"
+msgstr ""
+
+msgid "Range start must not exceed range end"
+msgstr ""
+
+msgid "Interface to attach the TC hooks to; loopback is not supported."
+msgstr ""
+
+msgid "ethernet for normal NICs, pppoe for the physical side of PPPoE, l3 for L3/tun style logical interfaces."
+msgstr ""
+
+msgid "Free-form note shown only on this page and stored in the config."
+msgstr ""
+
+msgid "Disabled entries stay in the list but are skipped when rotating templates."
+msgstr ""
+
+msgid "Uploaded file under /etc/fakeflow/payloads/<proto>/ used as raw payload."
+msgstr ""
+
+msgid "Disabled rules are kept but skipped when matching."
+msgstr ""
+
+msgid "Which transport protocol the rule matches; any matches both TCP and UDP."
+msgstr ""
+
+msgid "IP version the rule applies to; IPv4+IPv6 forces both address fields to any."
+msgstr ""
+
+msgid "Match only traffic in this direction."
+msgstr ""
+
+msgid "Source address CIDR; leave empty for any address. Hidden when family is IPv4+IPv6."
+msgstr ""
+
+msgid "Destination address CIDR; leave empty for any address. Hidden when family is IPv4+IPv6."
+msgstr ""
+
+msgid "Source port or range (a-b); leave empty for any port."
+msgstr ""
+
+msgid "Destination port or range (a-b); leave empty for any port."
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "New name"
+msgstr ""
+
+msgid "Configuration error"
+msgstr ""
+
+msgid "Disabled interfaces stay in the list but no hooks are attached; enabling the service needs at least one enabled interface."
+msgstr ""
+
+msgid "Non-TCP/UDP packets"
+msgstr ""
+
+msgid "ICMP, OSPF(89), ESP, GRE, etc. are left untouched"
+msgstr ""
+
+msgid "Address"
+msgstr ""
+
+msgid "Multicast/broadcast (IPv4 ≥224/3, IPv6 ff00::/8)"
+msgstr ""
+
+msgid "DHCP 67/68, mDNS 5353 and LLMNR 5355 are exempt automatically"
+msgstr ""
+
+msgid "Private and reserved addresses (10/8, 172.16/12, 192.168/16, 169.254/16, 100.64/10, fc00::/7, fe80::/10, 0/8, 127/8, ::/::1)"
+msgstr ""
+
+msgid "Applies when \"Allow private peers\" is off (default off)"
+msgstr ""
+
+msgid "Translation/mapping prefixes (::ffff:0:0/96, 64:ff9b::/96, 64:ff9b:1::/48, 2002::/16)"
+msgstr ""
+
+msgid "IPv4-mapped, NAT64 and 6to4 are not injected"
+msgstr ""
+
+msgid "Packet"
+msgstr ""
+
+msgid "GSO/aggregated packets or length > 4096"
+msgstr ""
+
+msgid "Cannot be rewritten safely; skipped"
+msgstr ""
+
+msgid "Non-first fragment"
+msgstr ""
+
+msgid "Only the first fragment triggers; later fragments pass through unchanged"
+msgstr ""
+
+msgid "IPv6 extension headers (except Fragment)"
+msgstr ""
+
+msgid "Skipped if unparseable"
+msgstr ""
+
+msgid "Bad header length, SYN-ACK with data, MD5/AO options"
+msgstr ""
+
+msgid "Handshake is skipped"
+msgstr ""
+
+msgid "TTL ≥ estimated hop count"
+msgstr ""
+
+msgid "Fake packet would reach the peer; injection skipped this time"
+msgstr ""
+
+msgid "Quota"
+msgstr ""
+
+msgid "≤3 batches per handshake, first 5 UDP packets, token bucket rate limit"
+msgstr ""
+
+msgid "Prevents runaway injection volume"
+msgstr ""
+
+msgid "Disabled address family"
+msgstr ""
+
+msgid "With IPv4-only or IPv6-only, the other family is not processed at all"
+msgstr ""
+
+msgid "Cannot find /etc/config/fakeflow; install fakeflow first."
+msgstr ""
+
+msgid "UCI configuration exceeds 64 KiB; please trim it first."
+msgstr ""
+
+msgid "Protocol must be tcp or udp."
+msgstr ""
+
+msgid "Invalid filename."
+msgstr ""
+
+msgid "Payload directory does not exist: %s"
+msgstr ""
+
+msgid "Base64 decode failed."
+msgstr ""
+
+msgid "Payload size must be 1-1200 bytes (currently %s bytes)."
+msgstr ""
+
+msgid "Cannot create a temporary file in the payload directory."
+msgstr ""
+
+msgid "Failed to write the payload file."
+msgstr ""
+
+msgid "Uploaded %s (%s bytes)."
+msgstr ""
+
+msgid "File does not exist: %s/%s"
+msgstr ""
+
+msgid "Still referenced by %s template(s); edit the templates before deleting."
+msgstr ""
+
+msgid "Delete failed."
+msgstr ""
+
+msgid "Deleted %s/%s."
+msgstr ""
+
+msgid "New name is the same as the old name."
+msgstr ""
+
+msgid "Target file already exists: %s/%s"
+msgstr ""
+
+msgid "Rename failed."
+msgstr ""
+
+msgid "Renamed to %s/%s (updated %s template reference(s); save and apply to take effect)."
+msgstr ""
+
+msgid "Renamed to %s/%s (no template references this file)."
+msgstr ""
+
+msgid "Configure TCP / UDP disguised payload injection; click Save & Apply to take effect."
+msgstr ""
+
+msgid "Payload type: HTTP/TLS fake domain or a custom uploaded file."
+msgstr ""
+
+msgid "Payload type: SIP URI or a custom uploaded file."
+msgstr ""
+
+msgid "Fake domain for HTTP/TLS payloads (HTTP Host / TLS SNI); ignored for custom files."
+msgstr ""
+
+msgid "SIP URI for SIP payloads, e.g. sip:user@example.com; ignored for custom files."
+msgstr ""
+
+msgid "Note must be at most 96 bytes."
+msgstr ""
+
+msgid "At most 8 payload templates per protocol."
+msgstr ""
+
+msgid "At most 32 exemption rules."
+msgstr ""
+
+msgid "At most 8 values per field."
+msgstr ""
+
+msgid "Payload must not be empty."
+msgstr ""
+
+msgid "Exemption rules"
+msgstr ""
+
+msgid "SIP URI must start with sip:"
+msgstr ""
+
+msgid "Content must be at most 254 characters."
+msgstr ""
+
+msgid "Content must be printable ASCII without spaces."
+msgstr ""

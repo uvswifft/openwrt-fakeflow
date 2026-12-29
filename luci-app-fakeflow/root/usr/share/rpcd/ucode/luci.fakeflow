@@ -1,0 +1,376 @@
+#!/usr/bin/env ucode
+// SPDX-License-Identifier: GPL-2.0-only
+// rpcd ucode 插件：ubus 对象 luci.fakeflow（LuCI 页面 + 载荷文件管理）。
+// 只做标准 uci 保存链路覆盖不到的事：内置豁免/状态/日志/文件读写。
+'use strict';
+
+import { writefile, unlink, rename, mkdir, lstat, lsdir, popen, chmod } from 'fs';
+import { cursor } from 'uci';
+import { connect } from 'ubus';
+
+const CFG = 'fakeflow';
+const CONFIG = '/etc/config/' + CFG;
+const BIN = '/usr/sbin/fakeflow';
+const SERVICE = '/etc/init.d/fakeflow';
+const PAYLOAD_DIR = '/etc/fakeflow/payloads';
+const NAME_RE = regexp('^[A-Za-z0-9._-]{1,64}$');
+const MODES = { ipv4: true, ipv6: true, both: true };
+
+const ubus = connect();
+
+function shell_quote(s) {
+	return "'" + replace(s, "'", "'\\''") + "'";
+}
+
+function run(cmd) {
+	let p = popen(cmd, 'r');
+	if (p == null)
+		return { code: -1, out: '' };
+	let out = p.read('all') ?? '';
+	return { code: p.close(), out: out };
+}
+
+function revision() {
+	let r = run(sprintf("(cat %s 2>/dev/null; %s enabled >/dev/null 2>&1; echo boot=$?) | sha256sum", CONFIG, SERVICE));
+	let parts = split(trim(r.out), ' ');
+	return parts[0] ?? '';
+}
+
+function uci_get(conf, sid, opt) {
+	return cursor().get(conf, sid, opt);
+}
+
+function service_enabled() {
+	return uci_get(CFG, 'main', 'enabled') == '1';
+}
+
+function service_autostart() {
+	return run(sprintf('%s enabled >/dev/null 2>&1', SERVICE)).code == 0;
+}
+
+function is_running() {
+	return run(sprintf('%s status >/dev/null 2>&1', BIN)).code == 0;
+}
+
+function is_managed() {
+	try {
+		let res = ubus.call('service', 'list', { name: CFG });
+		let inst = res?.[CFG]?.instances;
+		for (let k in inst)
+			if (inst[k]?.running)
+				return true;
+	} catch (e) {
+	}
+	return false;
+}
+
+function read_stats() {
+	let r = run(sprintf('%s stats --json 2>/dev/null', BIN));
+	if (r.code != 0 || length(trim(r.out)) == 0)
+		return null;
+	let j;
+	try { j = json(r.out); } catch (e) { return null; }
+	if (type(j) != 'object')
+		return null;
+	let gen = int(j.generation ?? 0);
+	let mode = (type(j.mode) == 'string' && MODES[j.mode]) ? j.mode : '';
+	let counters = (type(j.counters) == 'object') ? j.counters : {};
+	return { generation: gen, mode: mode, counters: counters };
+}
+
+function read_builtin() {
+	let r = run(sprintf('%s dump-builtin 2>/dev/null', BIN));
+	if (r.code != 0 || length(trim(r.out)) == 0)
+		return null;
+	let arr;
+	try { arr = json(r.out); } catch (e) { return null; }
+	if (type(arr) != 'array')
+		return null;
+	let out = [];
+	for (let it in arr) {
+		if (type(it) != 'object')
+			continue;
+		push(out, {
+			layer: (type(it.layer) == 'string') ? it.layer : '',
+			condition: (type(it.condition) == 'string') ? it.condition : '',
+			description: (type(it.description) == 'string') ? it.description : ''
+		});
+	}
+	return out;
+}
+
+function reply_err(msg, args) {
+	return { ok: false, message: msg, message_args: args ?? [], revision: revision() };
+}
+
+function valid_name(name) {
+	if (type(name) != 'string' || length(name) < 1 || length(name) > 64)
+		return false;
+	if (substr(name, 0, 1) == '.' || index(name, '..') >= 0)
+		return false;
+	return match(name, NAME_RE) != null;
+}
+
+function proto_dir(proto) {
+	if (proto != 'tcp' && proto != 'udp')
+		return null;
+	return PAYLOAD_DIR + '/' + proto;
+}
+
+function ensure_dir(dir) {
+	let parts = split(dir, '/');
+	let cur = '';
+	for (let p in parts) {
+		if (p == '')
+			continue;
+		cur += '/' + p;
+		let st = lstat(cur);
+		if (st == null) {
+			if (!mkdir(cur, 493))
+				return false;
+		}
+		else if (st.type != 'directory')
+			return false;
+	}
+	return true;
+}
+
+/* 遍历模板段：tcp_payload / udp_payload 两种 section 类型 */
+function each_payload(c, cb) {
+	c.foreach(CFG, 'tcp_payload', function(s) { cb(s, 'tcp'); });
+	c.foreach(CFG, 'udp_payload', function(s) { cb(s, 'udp'); });
+}
+
+/* 每个 payload 模板的引用：key = "pool\tfile" -> 条数
+   custom 模板的文件名在 option file（缺失回落 value），其余类型在 option value */
+function payload_refs() {
+	let refs = {};
+	let c = cursor();
+	each_payload(c, function(s, pool) {
+		let t = s.type ?? '';
+		let ref = (t == 'custom') ? (s.file ?? s.value) : s.value;
+		if (pool && ref) {
+			let k = pool + '\t' + ref;
+			refs[k] = (refs[k] ?? 0) + 1;
+		}
+	});
+	return refs;
+}
+
+function refs_of(refs, proto, name) {
+	return refs[proto + '\t' + name] ?? 0;
+}
+
+const methods = {
+	get: {
+		call: function() {
+			let st = lstat(CONFIG);
+			if (st == null)
+				return reply_err('Cannot find /etc/config/fakeflow; install fakeflow first.');
+			if (st.size > 65536)
+				return reply_err('UCI configuration exceeds 64 KiB; please trim it first.');
+
+			let builtin = read_builtin();
+			let stats = read_stats();
+			let gen = 0, mode = '';
+			if (stats) {
+				gen = stats.generation;
+				mode = stats.mode;
+			}
+
+			return {
+				ok: true,
+				builtin_ok: builtin != null,
+				builtin: builtin ?? [],
+				service: {
+					enabled: service_enabled(),
+					running: is_running(),
+					autostart: service_autostart(),
+					managed: is_managed(),
+					generation: gen,
+					mode: mode
+				},
+				revision: revision()
+			};
+		}
+	},
+
+	status: {
+		call: function() {
+			let stats = read_stats();
+			return {
+				ok: true,
+				running: is_running(),
+				config_ok: run(sprintf('%s check >/dev/null 2>&1', BIN)).code == 0,
+				generation: stats ? stats.generation : 0,
+				mode: (stats && stats.mode) ? stats.mode : 'both',
+				counters: stats ? stats.counters : {}
+			};
+		}
+	},
+
+	logs: {
+		args: { lines: 60 },
+		call: function(req) {
+			let lines = int(req?.args?.lines ?? 60);
+			if (lines < 1)
+				lines = 1;
+			if (lines > 500)
+				lines = 500;
+			let r = run(sprintf('logread -e fakeflow 2>/dev/null | tail -n %d', lines));
+			return { ok: true, text: rtrim(r.out, '\n') };
+		}
+	},
+
+	upload: {
+		args: { proto: 'tcp', filename: '', data: '' },
+		call: function(req) {
+			let proto = req?.args?.proto ?? 'tcp';
+			let name = req?.args?.filename ?? '';
+			let data = req?.args?.data ?? '';
+			let dir = proto_dir(proto);
+			if (!dir)
+				return reply_err('Protocol must be tcp or udp.');
+			if (!valid_name(name))
+				return reply_err('Invalid filename.');
+			if (!ensure_dir(dir))
+				return reply_err('Payload directory does not exist: %s', [ dir ]);
+
+			let buf = null;
+			try { buf = b64dec(data); } catch (e) { buf = null; }
+			if (type(buf) != 'string')
+				return reply_err('Base64 decode failed.');
+			let size = length(buf);
+			if (size < 1 || size > 1200)
+				return reply_err('Payload size must be 1-1200 bytes (currently %s bytes).', [ String(size) ]);
+
+			let mk = run(sprintf('mktemp %s/.upload.XXXXXX', shell_quote(dir)));
+			let tmp = trim(mk.out);
+			if (mk.code != 0 || length(tmp) == 0)
+				return reply_err('Cannot create a temporary file in the payload directory.');
+			if (!writefile(tmp, buf)) {
+				unlink(tmp);
+				return reply_err('Failed to write the payload file.');
+			}
+			chmod(tmp, 420);
+			if (!rename(tmp, dir + '/' + name)) {
+				unlink(tmp);
+				return reply_err('Failed to write the payload file.');
+			}
+
+			return {
+				ok: true,
+				message: 'Uploaded %s (%s bytes).',
+				message_args: [ name, String(size) ],
+				filename: name,
+				proto: proto,
+				size: size
+			};
+		}
+	},
+
+	files: {
+		args: { proto: '' },
+		call: function(req) {
+			let req_proto = req?.args?.proto ?? '';
+			let protos = (req_proto != '') ? [ req_proto ] : [ 'tcp', 'udp' ];
+			let refs = payload_refs();
+			let files = [];
+			for (let proto in protos) {
+				let dir = proto_dir(proto);
+				if (!dir || !lstat(dir))
+					continue;
+				for (let name in lsdir(dir)) {
+					if (substr(name, 0, 1) == '.')
+						continue;
+					let st = lstat(dir + '/' + name);
+					if (!st || st.type != 'file')
+						continue;
+					push(files, {
+						proto: proto,
+						name: name,
+						size: st.size,
+						mtime: st.mtime,
+						refs: refs_of(refs, proto, name)
+					});
+				}
+			}
+			return { ok: true, files: files };
+		}
+	},
+
+	file_delete: {
+		args: { proto: '', name: '' },
+		call: function(req) {
+			let proto = req?.args?.proto ?? '';
+			let name = req?.args?.name ?? '';
+			let dir = proto_dir(proto);
+			if (!dir)
+				return reply_err('Protocol must be tcp or udp.');
+			if (!valid_name(name))
+				return reply_err('Invalid filename.');
+			let st = lstat(dir + '/' + name);
+			if (!st || st.type != 'file')
+				return reply_err('File does not exist: %s/%s', [ proto, name ]);
+			let refs = refs_of(payload_refs(), proto, name);
+			if (refs > 0)
+				return reply_err('Still referenced by %s template(s); edit the templates before deleting.', [ String(refs) ]);
+			if (!unlink(dir + '/' + name))
+				return reply_err('Delete failed.');
+			return { ok: true, message: 'Deleted %s/%s.', message_args: [ proto, name ] };
+		}
+	},
+
+	file_rename: {
+		args: { proto: '', old: '', new: '' },
+		call: function(req) {
+			let proto = req?.args?.proto ?? '';
+			let old = req?.args?.old ?? '';
+			let new = req?.args?.new ?? '';
+			let dir = proto_dir(proto);
+			if (!dir)
+				return reply_err('Protocol must be tcp or udp.');
+			if (!valid_name(old) || !valid_name(new))
+				return reply_err('Invalid filename.');
+			let st = lstat(dir + '/' + old);
+			if (!st || st.type != 'file')
+				return reply_err('File does not exist: %s/%s', [ proto, old ]);
+			if (old == new)
+				return reply_err('New name is the same as the old name.');
+			if (lstat(dir + '/' + new))
+				return reply_err('Target file already exists: %s/%s', [ proto, new ]);
+			if (!rename(dir + '/' + old, dir + '/' + new))
+				return reply_err('Rename failed.');
+
+			let c = cursor();
+			let updates = [];
+			each_payload(c, function(s, pool) {
+				if (pool != proto)
+					return;
+				if (s.type != 'custom')
+					return;
+				let sec = s['.name'];
+				if (s.value == old)
+					push(updates, [ sec, 'value' ]);
+				if (s.file == old)
+					push(updates, [ sec, 'file' ]);
+			});
+			let n = length(updates);
+			for (let u in updates)
+				c.set(CFG, u[0], u[1], new);
+			if (n > 0)
+				c.commit(CFG);
+
+			return {
+				ok: true,
+				message: (n > 0)
+					? 'Renamed to %s/%s (updated %s template reference(s); save and apply to take effect).'
+					: 'Renamed to %s/%s (no template references this file).',
+				message_args: (n > 0) ? [ proto, new, String(n) ] : [ proto, new ],
+				updated: n
+			};
+		}
+	}
+};
+
+return { 'luci.fakeflow': methods };
