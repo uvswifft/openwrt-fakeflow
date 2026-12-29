@@ -2,6 +2,9 @@
 
 FakeFlow OpenWrt 插件源码仓库：守护进程 `fakeflow` + LuCI 应用 `luci-app-fakeflow`。
 
+本项目基于 [lilu0826/fake-flow](https://github.com/lilu0826/fake-flow) 改写，沿用其 TC/eBPF 注入实现与 GPL-2.0-only 许可；
+本仓库的改动主要是配置改走 UCI `/etc/config/fakeflow`（去 TOML）、打包为 OpenWrt 25.x feed（daemon + LuCI 应用）与页面重写。
+
 ## 目录
 
 ```
