@@ -6,7 +6,7 @@
 #include <stddef.h>
 #include <stdio.h>
 
-/* 配置层上限：契约见 docs/schema-v2.md §2（上限 8/8/32）。
+/* 配置层上限：模板池每协议 ≤8、豁免 ≤32（8/8/32）。
  * 数值全部来自 abi.h 的编译期固量，内核 map 容量与用户态数组不会各写一份。 */
 #define FF_MAX_PAYLOADS FF_TCP_POOL
 #define FF_MAX_EXEMPT FF_EXEMPT

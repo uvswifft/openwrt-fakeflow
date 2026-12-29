@@ -17,7 +17,7 @@ fakeflow/
 
 ## 配置与运行
 
-- 配置唯一来源是 UCI `/etc/config/fakeflow`（字段契约见 `docs/schema-v2.md`；模板池 ≤8/协议、豁免 ≤32 条）。
+- 配置唯一来源是 UCI `/etc/config/fakeflow`（字段与上限以 `fakeflow check` 的校验为准；模板池 ≤8/协议、豁免 ≤32 条）。
   daemon 启动/reload 时用 libuci 直接读 UCI 并解析校验（无内存 TOML 层），不落盘 TOML 文件。
 - 自定义载荷文件放 `/etc/fakeflow/payloads/{tcp,udp}/`（1–1200 字节），UCI 模板 `type=custom` + `option file <文件名>`。
 - 监听接口段（`{interface}`）支持 `option enabled '0'`：停用接口保留在列表但不挂 TC hook。
@@ -39,4 +39,4 @@ fakeflow dump-builtin
 ## 编译与验证
 
 在编译机的 OpenWrt 源码树里：feed 接入后 `make package/fakeflow/compile V=s`（需 OpenWrt 的 BPF 工具链/bpf-headers、libbpf/libelf/zlib）。
-本地校验用 `sh scripts/check.sh`；加载与 TC 注入只能在目标设备上验。
+本地校验用 `node --check` 与 `node fakeflow/tests/luci/*.test.cjs`；加载与 TC 注入只能在目标设备上验。

@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
-/* 直接读取 UCI（/etc/config/fakeflow）并做语义校验。契约见 docs/schema-v2.md §1/§3。 */
+/* 直接读取 UCI（/etc/config/fakeflow）并做语义校验（字段与上限见本文件校验逻辑）。 */
 #include "fakeflow.h"
 #include <errno.h>
 #include <stdarg.h>
