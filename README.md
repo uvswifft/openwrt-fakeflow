@@ -5,7 +5,7 @@ FakeFlow OpenWrt 插件源码仓库：守护进程 `fakeflow` + LuCI 应用 `luc
 ## 目录
 
 ```
-fakeflow/            守护进程包（ebpf/ + files/ + tests/，自带源码）
+fakeflow/            守护进程包（ebpf/ + files/，自带源码）
 luci-app-fakeflow/   LuCI 应用包（htdocs/ + root/ + po/）
 ```
 
@@ -14,4 +14,4 @@ luci-app-fakeflow/   LuCI 应用包（htdocs/ + root/ + po/）
 ## 约定
 
 - 配置唯一来源是 UCI `/etc/config/fakeflow`，字段契约以 daemon `fakeflow check` 与 `luci-app-fakeflow` 的实现为准。
-- 改完前端跑 `node --check` 与 `node fakeflow/tests/luci/*.test.cjs`；C / eBPF 本机可编，**加载与 TC 只能在设备上验**。
+- 前端改动跑 `node --check`；C / eBPF 本机可编，**加载与 TC 只能在设备上验**。

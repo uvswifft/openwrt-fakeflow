@@ -12,7 +12,6 @@ fakeflow/
   ebpf/user/          main/config/templates/exempt/attach/lifecycle 等
   files/fakeflow.config   默认 UCI（装到 /etc/config/fakeflow）
   files/fakeflow.init     procd 脚本（装到 /etc/init.d/fakeflow）
-  tests/              config_test.c（ASan/UBSan）、check_no_drop.sh、tests/luci/*.test.cjs
 ```
 
 ## 配置与运行
@@ -39,4 +38,4 @@ fakeflow dump-builtin
 ## 编译与验证
 
 在编译机的 OpenWrt 源码树里：feed 接入后 `make package/fakeflow/compile V=s`（需 OpenWrt 的 BPF 工具链/bpf-headers、libbpf/libelf/zlib）。
-本地校验用 `node --check` 与 `node fakeflow/tests/luci/*.test.cjs`；加载与 TC 注入只能在目标设备上验。
+本地校验用 daemon `fakeflow check`；加载与 TC 注入只能在目标设备上验。

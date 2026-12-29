@@ -28,4 +28,3 @@ make package/luci-app-fakeflow/compile
 
 - 保存走 OpenWrt 标准 uci 保存 / 保存并应用；页面不自写 `/etc/config/fakeflow`。
 - 页面默认英文（源串英文），中文由 `luci-i18n-fakeflow-zh-cn`（lmo）提供。
-- 测试：`node fakeflow/tests/luci/view_render.test.cjs`、`node fakeflow/tests/luci/luci_view.test.cjs`。
