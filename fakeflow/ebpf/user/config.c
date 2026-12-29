@@ -450,6 +450,7 @@ int ff_config_validate(const struct ff_options *o, char *error, size_t cap) {
         unsigned count = proto ? o->udp_count : o->tcp_count;
         for (unsigned i = 0; i < count; i++) {
             const struct ff_payload *p = &pool[i];
+            if (!p->enabled) continue;   /* 停用模板不参与编译，校验同样跳过 */
             if (!p->type)
                 return fail(error, cap, "%s template #%u is missing type", name, i + 1);
             if (!ff_pool_type_allowed(!proto, p->type))
@@ -469,6 +470,7 @@ int ff_config_validate(const struct ff_options *o, char *error, size_t cap) {
 
     for (unsigned i = 0; i < o->exempt_count; i++) {
         const struct ff_exempt *r = &o->exempt[i];
+        if (!r->enabled) continue;   /* 停用规则不编译，校验同样跳过 */
         if (!r->l4 || !r->family || !r->dir)
             return fail(error, cap, "exemption rule #%u is missing l4 / family / dir", i + 1);
         if (r->family == FF_FAM_ANY && (r->src.count || r->dst.count))
