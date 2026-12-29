@@ -10,7 +10,7 @@
 
 /*
  * FakeFlow 页面（原生 CBI 写法，与 luci-app-fakehttp 同一套控件与排版）：
- *   - form.Map + NamedSection / GridSection，零自定义 CSS；
+ *   - form.Map + NamedSection / GridSection，仅加载 view/fakeflow.css（轻量样式，不改主题骨架）；
  *   - 设置项 = form.Flag / form.ListValue / form.Value，说明走 option.description；
  *   - 列表 = form.GridSection（增删 + 拖动排序），多值 = form.DynamicList；
  *   - 状态监测 / 内置豁免 / 日志 / 载荷上传 用原生 cbi-section + table.table 组装；

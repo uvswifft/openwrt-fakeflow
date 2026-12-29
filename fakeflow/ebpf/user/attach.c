@@ -92,7 +92,7 @@ int ff_check_ex(const struct ff_options *o, int verbose, int check_tc) {
     if(verbose) {
         printf("Flow map storage estimate (before kernel overhead): %llu bytes\n",
             (unsigned long long)(o->tcp_entries+o->udp_entries)*(sizeof(struct ff_key)+72));
-        printf("BTF: %s; kernel helper/verifier and hardware-offload coverage require run/tests.\n",
+        printf("BTF: %s; kernel helper/verifier and hardware-offload coverage must be validated on the target device.\n",
             access("/sys/kernel/btf/vmlinux",R_OK)?"not available":"available");
     }
     return failed;

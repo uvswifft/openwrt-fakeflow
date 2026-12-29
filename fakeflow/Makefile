@@ -10,13 +10,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=fakeflow
-PKG_VERSION:=1.0_beta8
+PKG_VERSION:=1.0_beta9
 PKG_RELEASE:=1
 
 # LICENSE 文件是 GPL-2.0 全文，源码 SPDX 头也都是 GPL-2.0-only。
 PKG_LICENSE:=GPL-2.0-only
 PKG_LICENSE_FILES:=LICENSE
-PKG_MAINTAINER:=FakeFlow maintainers <fakeflow@users.noreply.github.com>
+PKG_MAINTAINER:=FakeFlow maintainers <fakeflow-fbd777@users.noreply.github.com>
 
 PKG_BUILD_DIR:=$(BUILD_DIR)/$(PKG_NAME)-$(PKG_VERSION)
 PKG_BUILD_PARALLEL:=1
@@ -30,7 +30,7 @@ define Package/fakeflow
   SECTION:=net
   CATEGORY:=Network
   TITLE:=TCP/UDP fake payload injector (TC/eBPF)
-  URL:=https://github.com/fakeflow/fakeflow
+  URL:=https://github.com/fakeflow-fbd777/openwrt-fakeflow
   # 显式依赖：链接/运行/内核三块都写死，不靠隐式继承。
   #   libbpf/libelf/zlib  —— 直接 -lbpf -lelf -lz 链接
   #   tc-full/ip-full      —— 运行时 tc/ip 挂载 clsact、建 dummy/tun
