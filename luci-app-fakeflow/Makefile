@@ -24,7 +24,7 @@ LUCI_DESCRIPTION:=Configure and control FakeFlow (TC/eBPF TCP/UDP fake payload i
 LUCI_PKGARCH:=all
 # 显式依赖：luci-base（含 LuCI 运行时）+ rpcd-mod-ucode（ucode rpcd 插件）+ 守护进程包。
 # 不再需要 jshn/jsonfilter。
-LUCI_DEPENDS:=+luci-base +fakeflow +rpcd-mod-ucode
+LUCI_DEPENDS:=+luci-base +fakeflow +rpcd-mod-ucode +ucode +ucode-mod-fs +ucode-mod-uci +ucode-mod-ubus
 # i18n 子包版本用 PKG_VERSION，避免无 git 元数据的 feed 里退成 0
 PKG_PO_VERSION:=$(PKG_VERSION)
 # postinst 用 luci.mk 默认（清 /tmp/luci-indexcache.* 与 /tmp/luci-modulecache/ 并 reload rpcd）
