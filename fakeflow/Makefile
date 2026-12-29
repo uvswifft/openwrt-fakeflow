@@ -10,7 +10,7 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=fakeflow
-PKG_VERSION:=1.0_beta9
+PKG_VERSION:=1.0_beta10
 PKG_RELEASE:=1
 
 # LICENSE 文件是 GPL-2.0 全文，源码 SPDX 头也都是 GPL-2.0-only。
