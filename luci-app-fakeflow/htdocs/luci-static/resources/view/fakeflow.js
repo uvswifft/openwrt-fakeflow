@@ -593,7 +593,7 @@ return view.extend({
 
 		m = new form.Map(UCI_CFG, _('FakeFlow'),
 			_('Configure TCP / UDP disguised payload injection; click Save & Apply to take effect.'));
-		/* 原生页签：form.Map 按 section 类型分组，自己建 .cbi-map-tabbed 并 initTabGroup */
+		/* 原生页签：m.tabbed 让 form.Map 按 section 类型自己建 .cbi-map-tabbed 并初始化页签组 */
 		m.tabbed = true;
 		this.map = m;
 
