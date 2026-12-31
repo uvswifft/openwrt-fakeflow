@@ -70,8 +70,13 @@ function buildStatus(get, st) {
 	var running = st ? truthy(st.running) : truthy(service.running);
 	/* 优先级：配置校验失败 > 运行状态；运行中绿色、停止/配置错误红色 */
 	var stateEl;
-	if (st && st.config_ok === false)
-		stateEl = E('strong', { 'class': 'fakeflow-state fakeflow-state-error' }, [ _('Configuration error') ]);
+	if (st && st.config_ok === false) {
+		var errText = (st.config_error || '').trim();
+		stateEl = E('strong', { 'class': 'fakeflow-state fakeflow-state-error' }, [
+			_('Configuration error'),
+			errText ? ': ' + errText : ''
+		]);
+	}
 	else if (running)
 		stateEl = E('strong', { 'class': 'fakeflow-state fakeflow-state-ok' }, [ _('Running') ]);
 	else

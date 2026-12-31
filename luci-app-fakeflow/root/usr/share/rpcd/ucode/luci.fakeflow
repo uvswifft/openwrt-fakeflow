@@ -52,6 +52,15 @@ function is_running() {
 	return run(sprintf('%s status >/dev/null 2>&1', BIN)).code == 0;
 }
 
+/* 配置校验：返回 { ok, error }。check 失败时 stderr 有一行原因（只读、不加载 BPF）。 */
+function config_check() {
+	let r = run(sprintf('%s check 2>&1 >/dev/null', BIN));
+	return {
+		ok: r.code == 0,
+		error: rtrim(trim(r.out), '\n')
+	};
+}
+
 function is_managed() {
 	try {
 		let res = ubus.call('service', 'list', { name: CFG });
@@ -198,10 +207,12 @@ const methods = {
 	status: {
 		call: function() {
 			let stats = read_stats();
+			let chk = config_check();
 			return {
 				ok: true,
 				running: is_running(),
-				config_ok: run(sprintf('%s check >/dev/null 2>&1', BIN)).code == 0,
+				config_ok: chk.ok,
+				config_error: chk.error,
 				generation: stats ? stats.generation : 0,
 				mode: (stats && stats.mode) ? stats.mode : 'both',
 				counters: stats ? stats.counters : {}
