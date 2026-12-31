@@ -311,6 +311,12 @@ msgstr "瞬时连发上限，必须不小于副本数。"
 msgid "Allow private peers"
 msgstr "允许私网对端"
 
+msgid "Allow management interface"
+msgstr "允许管理接口"
+
+msgid "Allows attaching FakeFlow to the default-route interface; enabling this may interrupt remote management if the interface configuration is wrong."
+msgstr "允许 FakeFlow 挂载到默认路由接口；若接口配置错误，启用后可能中断远程管理。"
+
 msgid "When on, private-network destinations are injected too; usually unnecessary."
 msgstr "打开后内网目标也会被注入，一般不用开。"
 

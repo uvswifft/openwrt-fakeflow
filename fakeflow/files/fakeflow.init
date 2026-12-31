@@ -16,19 +16,9 @@ RUNTIME_DIR=/run/fakeflow
 
 management_override_state() {
 	local value
-	value="$(cat /etc/fakeflow/allow_management 2>/dev/null)"
-	case "$value" in
-		1)
-			printf '1'
-			;;
-		'')
-			printf '0'
-			;;
-		*)
-			logger -t "$CONFIG_NAME" "invalid allow_management value; management interface protection remains enabled" 2>/dev/null || true
-			printf '0'
-			;;
-	esac
+	config_load "$CONFIG_NAME"
+	config_get_bool value injection allow_management 0
+	[ "$value" = 1 ] && printf '1' || printf '0'
 }
 
 start_service() {
@@ -43,7 +33,8 @@ start_service() {
 	procd_set_param command "$BIN" run --object "$OBJECT" --runtime-dir "$RUNTIME_DIR"
 	# 自定义载荷目录：daemon 优先读 FAKEFLOW_PAYLOAD_DIR，否则用编译期默认值
 	procd_set_param env FAKEFLOW_PAYLOAD_DIR="$PAYLOAD_DIR"
-	[ "$allow_management" = 1 ] && procd_set_param env FAKEFLOW_ALLOW_MANAGEMENT=1
+	# 管理口放行由 /etc/config/fakeflow 的 injection.allow_management 控制。
+	procd_set_param env FAKEFLOW_ALLOW_MANAGEMENT="$allow_management"
 	procd_set_param respawn 3600 5 5
 	procd_set_param stdout 1
 	procd_set_param stderr 1
@@ -66,11 +57,11 @@ reload_service() {
 	current_allow_management="$(management_override_state)"
 	previous_allow_management=0
 	if "$BIN" status --runtime-dir "$RUNTIME_DIR" >/dev/null 2>&1; then
-		if tr '\000' '\n' < /proc/$(pidof fakeflow | cut -d ' ' -f 1)/environ 2>/dev/null | grep -qx 'FAKEFLOW_ALLOW_MANAGEMENT=1'; then
-			previous_allow_management=1
-		fi
+		previous_allow_management="$(tr '\000' '\n' < /proc/$(pidof fakeflow | cut -d ' ' -f 1)/environ 2>/dev/null | grep '^FAKEFLOW_ALLOW_MANAGEMENT=' | cut -d= -f2)"
+		[ "$previous_allow_management" = 1 ] || previous_allow_management=0
 	fi
 	if [ "$current_allow_management" != "$previous_allow_management" ]; then
+		logger -t "$CONFIG_NAME" "allow_management changed; restarting daemon" 2>/dev/null || true
 		stop
 		start
 		return $?

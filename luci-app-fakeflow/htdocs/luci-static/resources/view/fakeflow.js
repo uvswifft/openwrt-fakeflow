@@ -848,6 +848,10 @@ return view.extend({
 		o.default = '0';
 		o.rmempty = false;
 		o.description = _('When on, private-network destinations are injected too; usually unnecessary.');
+		o = s.option(form.Flag, 'allow_management', _('Allow management interface'));
+		o.default = '0';
+		o.rmempty = false;
+		o.description = _('Allows attaching FakeFlow to the default-route interface; enabling this may interrupt remote management if the interface configuration is wrong.');
 
 		/* ===== 运行参数 ===== */
 		s = m.section(form.NamedSection, 'runtime', 'runtime', _('Runtime parameters'));

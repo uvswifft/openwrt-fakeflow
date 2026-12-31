@@ -104,13 +104,12 @@ static int default_route_dev(char *out,size_t cap) {
     fclose(f);
     return found;
 }
-/* 管理口保护判定：默认路由所在接口默认不允许挂载，环境变量可放行。 */
-static int allow_management(void) {
-    const char *value=getenv("FAKEFLOW_ALLOW_MANAGEMENT");
-    return value && !strcmp(value,"1");
+/* 管理口保护判定：默认路由所在接口默认不允许挂载，UCI 可显式放行。 */
+static int allow_management(const struct ff_options *options) {
+    return options->allow_management != 0;
 }
-static int mgmt_blocked(const char *name) {
-    if(allow_management())return 0;
+static int mgmt_blocked(const struct ff_options *options, const char *name) {
+    if(allow_management(options))return 0;
     char mgmt[IF_NAMESIZE];
     return !default_route_dev(mgmt,sizeof(mgmt)) && !strcmp(name,mgmt);
 }
@@ -143,8 +142,8 @@ static int refresh(struct runtime *r,int initial) {
         if(!exists) {if(initial)return -1;continue;}
         if(!r->index[i]) {
             /* 启动时查过一次，运行期接口改名/新增会走到这里，再拦一次。 */
-            if(mgmt_blocked(d->name)) {
-                if(initial) {fprintf(stderr,"%s carries the default route (management interface); refusing to attach (set FAKEFLOW_ALLOW_MANAGEMENT=1 to override)\n",d->name);return -1;}
+            if(mgmt_blocked(&r->options,d->name)) {
+                if(initial) {fprintf(stderr,"%s carries the default route (management interface); refusing to attach (set injection.allow_management=1 in /etc/config/fakeflow to override)\n",d->name);return -1;}
                 fprintf(stderr,"%s carries the default route; skipping attach\n",d->name);continue;
             }
             if(ff_priority_available(d->name,"egress")) {
@@ -170,7 +169,7 @@ static int refresh(struct runtime *r,int initial) {
     return 0;
 }
 static int same_layout(struct ff_options *a,struct ff_options *b) {
-    if(a->device_count!=b->device_count || a->tcp_entries!=b->tcp_entries || a->udp_entries!=b->udp_entries)
+    if(a->device_count!=b->device_count || a->tcp_entries!=b->tcp_entries || a->udp_entries!=b->udp_entries || a->allow_management!=b->allow_management)
         return 0;
     /* 备注（note）只影响 UI 与配置文件，不要求重启。 */
     for(unsigned i=0;i<a->device_count;i++)
@@ -329,14 +328,14 @@ int ff_run(const char *path,const char *object,const char *runtime) {
     unsigned l3=0,pppoe=0;
     for(unsigned i=0;i<r.options.device_count;i++) {l3+=r.options.devices[i].mode==FF_L3;pppoe+=r.options.devices[i].mode==FF_PPPOE;}
     if(l3 && pppoe) {fprintf(stderr,"Do not combine l3 and physical pppoe paths in one instance\n");return 1;}
-    /* 管理通路保护：默认路由所在的接口是 ssh/LuCI 的唯一入口，把 TC 程序挂上去
-     * 一旦出问题就只能上控制台。默认拒绝，确需如此用环境变量放行。 */
-    if(!allow_management()) {
+    /* 管理通路保护：默认路由所在的接口是管理入口，把 TC 程序挂上去
+     * 一旦出问题就只能上控制台。默认拒绝，确需如此在 UCI injection.allow_management 中放行。 */
+    if(!allow_management(&r.options)) {
         char mgmt[IF_NAMESIZE];
         if(!default_route_dev(mgmt,sizeof(mgmt))) {
             for(unsigned i=0;i<r.options.device_count;i++)
                 if(!strcmp(r.options.devices[i].name,mgmt)) {
-                    fprintf(stderr,"%s carries the default route (management interface); refusing to attach (set FAKEFLOW_ALLOW_MANAGEMENT=1 to override)\n",mgmt);
+                    fprintf(stderr,"%s carries the default route (management interface); refusing to attach (set injection.allow_management=1 in /etc/config/fakeflow to override)\n",mgmt);
                     return 1;
                 }
         }

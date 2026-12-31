@@ -67,6 +67,7 @@ struct ff_options {
     unsigned mode;               /* enum ff_run_mode */
     unsigned service_enabled;
     unsigned exemptions_enabled;
+    unsigned allow_management;
     unsigned tcp_entries, udp_entries, lease;
     struct ff_payload tcp_pool[FF_MAX_PAYLOADS], udp_pool[FF_MAX_PAYLOADS];
     unsigned tcp_count, udp_count;

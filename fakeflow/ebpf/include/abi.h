@@ -70,6 +70,7 @@ struct ff_config {
     __u32 udp_idle, ttl, repeat, estimate_hops;
     __u32 percent, rate, burst, allow_private;
     __u32 mode, tcp_pool, udp_pool, exempt_count, exemptions;
+    __u32 allow_management;
 };
 struct ff_interface {
     __u32 generation, slot, mode, mtu, builder;

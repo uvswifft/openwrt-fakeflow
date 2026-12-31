@@ -299,7 +299,7 @@ static int parse_section(struct parse_ctx *c, struct uci_section *s) {
     }
     if (!strcmp(s->type, "injection")) {
         static const char *const known[] = { "ttl", "repeat", "estimate_hops", "percent",
-                                             "rate", "burst", "allow_private", NULL };
+                                             "rate", "burst", "allow_private", "allow_management", NULL };
         if (c->seen_injection++) return fail(error, cap, "duplicate injection section");
         if (check_known_opts(s, known, error, cap)) return -1;
         if (get_uint(s, "ttl", 3, 1, 255, &o->kernel.ttl, error, cap)) return -1;
@@ -308,7 +308,8 @@ static int parse_section(struct parse_ctx *c, struct uci_section *s) {
         if (get_uint(s, "percent", 0, 0, 99, &o->kernel.percent, error, cap)) return -1;
         if (get_uint(s, "rate", 1000, 1, 1000000, &o->kernel.rate, error, cap)) return -1;
         if (get_uint(s, "burst", 2000, 1, 1000000, &o->kernel.burst, error, cap)) return -1;
-        return get_bool(s, "allow_private", 0, &o->kernel.allow_private, error, cap);
+        if (get_bool(s, "allow_private", 0, &o->kernel.allow_private, error, cap)) return -1;
+        return get_bool(s, "allow_management", 0, &o->allow_management, error, cap);
     }
     if (!strcmp(s->type, "runtime")) {
         static const char *const known[] = { "tcp_entries", "udp_entries", "lease", NULL };

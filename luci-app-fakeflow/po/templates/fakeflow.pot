@@ -306,6 +306,12 @@ msgstr ""
 msgid "Allow private peers"
 msgstr ""
 
+msgid "Allow management interface"
+msgstr ""
+
+msgid "Allows attaching FakeFlow to the default-route interface; enabling this may interrupt remote management if the interface configuration is wrong."
+msgstr ""
+
 msgid "When on, private-network destinations are injected too; usually unnecessary."
 msgstr ""
 
