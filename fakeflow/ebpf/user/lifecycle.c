@@ -105,8 +105,12 @@ static int default_route_dev(char *out,size_t cap) {
     return found;
 }
 /* 管理口保护判定：默认路由所在接口默认不允许挂载，环境变量可放行。 */
+static int allow_management(void) {
+    const char *value=getenv("FAKEFLOW_ALLOW_MANAGEMENT");
+    return value && !strcmp(value,"1");
+}
 static int mgmt_blocked(const char *name) {
-    if(getenv("FAKEFLOW_ALLOW_MANAGEMENT"))return 0;
+    if(allow_management())return 0;
     char mgmt[IF_NAMESIZE];
     return !default_route_dev(mgmt,sizeof(mgmt)) && !strcmp(name,mgmt);
 }
@@ -327,7 +331,7 @@ int ff_run(const char *path,const char *object,const char *runtime) {
     if(l3 && pppoe) {fprintf(stderr,"Do not combine l3 and physical pppoe paths in one instance\n");return 1;}
     /* 管理通路保护：默认路由所在的接口是 ssh/LuCI 的唯一入口，把 TC 程序挂上去
      * 一旦出问题就只能上控制台。默认拒绝，确需如此用环境变量放行。 */
-    if(!getenv("FAKEFLOW_ALLOW_MANAGEMENT")) {
+    if(!allow_management()) {
         char mgmt[IF_NAMESIZE];
         if(!default_route_dev(mgmt,sizeof(mgmt))) {
             for(unsigned i=0;i<r.options.device_count;i++)
