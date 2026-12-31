@@ -66,7 +66,7 @@ reload_service() {
 	current_allow_management="$(management_override_state)"
 	previous_allow_management=0
 	if "$BIN" status --runtime-dir "$RUNTIME_DIR" >/dev/null 2>&1; then
-		if grep -zqx 'FAKEFLOW_ALLOW_MANAGEMENT=1' /proc/$(pidof fakeflow | cut -d ' ' -f 1)/environ 2>/dev/null; then
+		if tr '\\000' '\\n' < /proc/$(pidof fakeflow | cut -d ' ' -f 1)/environ 2>/dev/null | grep -qx 'FAKEFLOW_ALLOW_MANAGEMENT=1'; then
 			previous_allow_management=1
 		fi
 	fi
