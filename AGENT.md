@@ -29,4 +29,5 @@
 ## 5. Deployment & Release Flow
 - **EROFS Image Update**: 
   - Build Machine: `root@openwrt-builder` (Netcatty)
+  - Test Machine: `root@openwrt-dev` (Netcatty)
   - Use Netcatty SFTP tools (`sftp_download`/`sftp_upload`) to pull and push images between hosts via Agent. Never use SSH/SCP shell bypasses.
