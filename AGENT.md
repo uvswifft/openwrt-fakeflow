@@ -31,3 +31,4 @@
   - Build Machine: `root@openwrt-builder` (Netcatty)
   - Test Machine: `root@openwrt-dev` (Netcatty)
   - Use Netcatty SFTP tools (`sftp_download`/`sftp_upload`) to pull and push images between hosts via Agent. Never use SSH/SCP shell bypasses.
+  - **Image Note**: 镜像名称包含 `rootfs` 的不是可刷写镜像，其不包括内核，不能用于现有测试、生产。
