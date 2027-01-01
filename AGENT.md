@@ -26,4 +26,7 @@
 - **Strict SSH & Netcatty Rules**: 
   - Zero access to `/root/.ssh` or key files.
   - All device interactions must go through `netcatty-mcp` (no `ssh`, `scp`, or `Netcatty.exe` bypasses).
-## 5. Deployment & Release Flow\n31|- **EROFS Image Update**: \n32|  - Build Machine: `root@openwrt-builder` (Netcatty)\n33|  - Test Machine: `root@openwrt-relay` (Netcatty)\n34|  - Use Netcatty SFTP tools (`sftp_download`/`sftp_upload`) to pull and push images between hosts via Agent. Never use SSH/SCP shell bypasses.
+## 5. Deployment & Release Flow
+- **EROFS Image Update**: 
+  - Build Machine: `root@openwrt-builder` (Netcatty)
+  - Use Netcatty SFTP tools (`sftp_download`/`sftp_upload`) to pull and push images between hosts via Agent. Never use SSH/SCP shell bypasses.
